@@ -1,0 +1,32 @@
+name: Build EXE
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v3
+
+    - name: Install Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.12'
+
+    - name: Install dependencies
+      run: |
+        pip install pyinstaller
+        pip install PySide6
+
+    - name: Build EXE
+      run: |
+        pyinstaller --onefile --noconsole club.py
+
+    - name: Upload EXE
+      uses: actions/upload-artifact@v3
+      with:
+        name: billiard-app-exe
+        path: dist/*.exe
